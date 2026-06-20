@@ -1,0 +1,61 @@
+{% extends "student/layout.html" %}
+{% block title %}Roast Result — Week {{ review.week_number }}{% endblock %}
+{% block student_content %}
+<div class="max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+        <div class="text-6xl mb-4">🔥</div>
+        <h1 class="text-3xl font-black text-white mb-2">Your Code Has Been Roasted</h1>
+        <p class="text-gray-400">Week {{ review.week_number }} — {{ review.project_type }}</p>
+    </div>
+
+    <!-- Score -->
+    <div class="bg-gradient-to-r from-orange-900 to-red-900 border border-orange-700 rounded-2xl p-8 text-center mb-6">
+        <div class="text-gray-300 mb-2 text-sm uppercase tracking-wider">Brutality Score</div>
+        <div class="text-8xl font-black text-orange-400 mb-2">{{ review.score }}<span class="text-4xl text-orange-600">/10</span></div>
+        <div class="text-gray-300 text-sm">The eagle has spoken</div>
+    </div>
+
+    <!-- Roast -->
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+        <h2 class="text-lg font-bold text-orange-400 mb-4">🎤 The Roast</h2>
+        <p class="text-gray-200 leading-relaxed whitespace-pre-wrap">{{ review.roast_text }}</p>
+    </div>
+
+    <!-- What Worked / What Must Die -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div class="bg-green-900/30 border border-green-800 rounded-xl p-5">
+            <h3 class="text-green-400 font-bold mb-3">✅ What Worked</h3>
+            <ul class="space-y-2">
+                {% for item in review.what_worked %}
+                <li class="text-gray-300 text-sm flex gap-2"><span class="text-green-500 mt-0.5">•</span>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="bg-red-900/30 border border-red-800 rounded-xl p-5">
+            <h3 class="text-red-400 font-bold mb-3">💀 What Must Die</h3>
+            <ul class="space-y-2">
+                {% for item in review.what_must_die %}
+                <li class="text-gray-300 text-sm flex gap-2"><span class="text-red-500 mt-0.5">•</span>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Mission -->
+    <div class="bg-blue-900/30 border border-blue-800 rounded-xl p-6 mb-6">
+        <h3 class="text-blue-400 font-bold mb-3">🎯 Your Mission</h3>
+        <p class="text-gray-200">{{ review.next_mission }}</p>
+    </div>
+
+    {% if review.technical_summary %}
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 mb-6">
+        <h3 class="text-gray-300 font-bold mb-3">🔧 Technical Notes</h3>
+        <p class="text-gray-400">{{ review.technical_summary }}</p>
+    </div>
+    {% endif %}
+
+    <div class="text-center text-gray-500 text-sm py-4">
+        Powered by Social Eagle AI — We roast because we care 💪
+    </div>
+</div>
+{% endblock %}

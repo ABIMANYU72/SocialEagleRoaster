@@ -1,0 +1,66 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin Dashboard - Social Eagle Roaster{% endblock %}
+{% block admin_content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-black text-white">Admin Dashboard</h1>
+    <p class="text-gray-400 mt-1">Overview of all batches, submissions, and roasts</p>
+</div>
+
+<!-- Stats Cards -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div class="text-gray-400 text-sm mb-1">Total Batches</div>
+        <div class="text-3xl font-black text-orange-400">{{ stats.total_batches | default(0) }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div class="text-gray-400 text-sm mb-1">Total Students</div>
+        <div class="text-3xl font-black text-blue-400">{{ stats.total_students | default(0) }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div class="text-gray-400 text-sm mb-1">Total Submissions</div>
+        <div class="text-3xl font-black text-purple-400">{{ stats.total_submissions | default(0) }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5">
+        <div class="text-gray-400 text-sm mb-1">Reviews Sent</div>
+        <div class="text-3xl font-black text-green-400">{{ stats.total_reviews | default(0) }}</div>
+    </div>
+</div>
+
+<!-- Batches List -->
+<div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden mb-8">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-800">
+        <h2 class="text-lg font-bold text-white">Batches</h2>
+        <a href="/admin/batches/create" class="bg-orange-500 hover:bg-orange-600 text-white text-sm px-4 py-2 rounded-lg">+ New Batch</a>
+    </div>
+    <table class="w-full">
+        <thead class="bg-gray-800">
+            <tr>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Batch</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Name</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Status</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Actions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for batch in batches %}
+            <tr class="hover:bg-gray-800/50 transition">
+                <td class="px-6 py-4 font-mono text-orange-400">{{ batch.batch_number }}</td>
+                <td class="px-6 py-4 text-gray-200">{{ batch.batch_name or '-' }}</td>
+                <td class="px-6 py-4">
+                    {% if batch.is_active %}
+                    <span class="bg-green-800 text-green-200 text-xs px-2 py-1 rounded-full">Active</span>
+                    {% else %}
+                    <span class="bg-gray-700 text-gray-400 text-xs px-2 py-1 rounded-full">Inactive</span>
+                    {% endif %}
+                </td>
+                <td class="px-6 py-4">
+                    <a href="/admin/batches/{{ batch.id }}" class="text-blue-400 hover:text-blue-300 text-sm">View</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="px-6 py-8 text-center text-gray-500">No batches yet. Create one to get started.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

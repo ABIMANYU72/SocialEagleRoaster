@@ -1,0 +1,39 @@
+{% extends "admin/layout.html" %}
+{% block title %}Analytics{% endblock %}
+{% block admin_content %}
+<h1 class="text-2xl font-bold text-white mb-6">Analytics</h1>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Total Batches</div>
+        <div class="text-3xl font-black text-orange-400">{{ stats.total_batches }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Total Students</div>
+        <div class="text-3xl font-black text-blue-400">{{ stats.total_students }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Total Reviews</div>
+        <div class="text-3xl font-black text-purple-400">{{ stats.total_reviews }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Avg Score</div>
+        <div class="text-3xl font-black text-orange-400">
+            {{ "%.1f"|format(stats.average_score) if stats.average_score else '—' }}
+        </div>
+    </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Total Submissions</div>
+        <div class="text-3xl font-black text-indigo-400">{{ stats.total_submissions }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Emails Sent</div>
+        <div class="text-3xl font-black text-green-400">{{ stats.emails_sent }}</div>
+    </div>
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 text-center">
+        <div class="text-gray-400 text-xs mb-1">Email Failures</div>
+        <div class="text-3xl font-black text-red-400">{{ stats.emails_failed }}</div>
+    </div>
+</div>
+{% endblock %}

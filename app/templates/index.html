@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Social Eagle Roaster AI{% endblock %}
+{% block body %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 via-gray-900 to-orange-950">
+    <div class="text-center max-w-2xl px-6">
+        <div class="text-7xl mb-6">🦅</div>
+        <h1 class="text-5xl font-black text-white mb-4">Social Eagle Roaster AI</h1>
+        <p class="text-gray-400 text-xl mb-8">Submit your GitHub repo. Receive a brutally honest AI evaluation. Survive the roast. Grow.</p>
+        <div class="flex gap-4 justify-center">
+            <a href="/register" class="bg-orange-500 hover:bg-orange-600 text-white font-bold px-8 py-3 rounded-xl text-lg transition">
+                Register as Student
+            </a>
+            <a href="/student/login" class="bg-gray-800 hover:bg-gray-700 text-white font-bold px-8 py-3 rounded-xl text-lg transition">
+                Student Login
+            </a>
+            <a href="/admin/login" class="text-gray-500 hover:text-gray-300 px-4 py-3 text-sm transition">
+                Admin Login →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

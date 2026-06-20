@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="min-h-screen bg-gray-950">
+    {% include 'components/navbar_admin.html' %}
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        {% block admin_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

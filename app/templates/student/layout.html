@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="min-h-screen bg-gray-950">
+    {% include 'components/navbar_student.html' %}
+    <main class="max-w-5xl mx-auto px-6 py-8">
+        {% block student_content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

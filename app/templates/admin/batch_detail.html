@@ -1,0 +1,67 @@
+{% extends "admin/layout.html" %}
+{% block title %}Batch {{ batch.batch_number }}{% endblock %}
+{% block admin_content %}
+<div class="mb-6 flex items-center justify-between">
+    <div>
+        <h1 class="text-2xl font-bold text-white">Batch {{ batch.batch_number }}</h1>
+        <p class="text-gray-400">{{ batch.batch_name or 'No name set' }}</p>
+    </div>
+    <a href="/admin/batches/{{ batch.id }}/assignments/create" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm">+ Add Assignment</a>
+</div>
+
+<!-- Assignments -->
+<div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden mb-6">
+    <div class="px-6 py-4 border-b border-gray-800"><h2 class="font-bold text-white">Assignments</h2></div>
+    <table class="w-full">
+        <thead class="bg-gray-800">
+            <tr>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Week</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Title</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Domain</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Deadline</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Submissions</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for assignment in assignments %}
+            <tr class="hover:bg-gray-800/50">
+                <td class="px-6 py-4 text-orange-400 font-bold">Week {{ assignment.week_number }}</td>
+                <td class="px-6 py-4 text-white">{{ assignment.title }}</td>
+                <td class="px-6 py-4 text-gray-300">{{ assignment.domain }}</td>
+                <td class="px-6 py-4 text-gray-400 text-sm">{{ assignment.deadline.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td class="px-6 py-4">
+                    <a href="/admin/assignments/{{ assignment.id }}/submissions" class="text-blue-400 hover:text-blue-300 text-sm">View</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="px-6 py-8 text-center text-gray-500">No assignments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Students -->
+<div class="bg-gray-900 border border-gray-800 rounded-xl overflow-hidden">
+    <div class="px-6 py-4 border-b border-gray-800"><h2 class="font-bold text-white">Students ({{ students | length }})</h2></div>
+    <table class="w-full">
+        <thead class="bg-gray-800">
+            <tr>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Name</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">Email</th>
+                <th class="text-left px-6 py-3 text-xs text-gray-400 uppercase">GitHub</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-800">
+            {% for student in students %}
+            <tr class="hover:bg-gray-800/50">
+                <td class="px-6 py-4 text-white">{{ student.full_name }}</td>
+                <td class="px-6 py-4 text-gray-300">{{ student.email }}</td>
+                <td class="px-6 py-4 text-blue-400">{{ student.github_username or '-' }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="px-6 py-8 text-center text-gray-500">No students enrolled yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -75,7 +75,7 @@ Now let's define your core features. Besides Authentication (which is included b
 
 Example: For an Invoice SaaS, modules might be:
 - Invoices (create, send, track)
-- Clients (manage client info)
+- Clients (manage client info) 
 - Dashboard (overview, stats)
 
 List your 2-4 core modules:

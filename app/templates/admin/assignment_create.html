@@ -1,0 +1,44 @@
+{% extends "admin/layout.html" %}
+{% block title %}Create Assignment{% endblock %}
+{% block admin_content %}
+<div class="max-w-2xl">
+    <h1 class="text-2xl font-bold text-white mb-6">Create Assignment — Batch {{ batch.batch_number }}</h1>
+    {% if error %}<div class="bg-red-900 border border-red-700 text-red-200 rounded-lg p-3 mb-6">{{ error }}</div>{% endif %}
+    <div class="bg-gray-900 border border-gray-800 rounded-xl p-6">
+        <form method="POST" action="/admin/batches/{{ batch.id }}/assignments" class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Week Number *</label>
+                    <select name="week_number" required class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <option value="">Select week</option>
+                        {% for week, ptype in week_types.items() %}
+                        <option value="{{ week }}">Week {{ week }} — {{ ptype }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-2">Domain *</label>
+                    <input type="text" name="domain" required class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="e.g. Machine Learning">
+                </div>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Title *</label>
+                <input type="text" name="title" required class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Assignment title">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Description</label>
+                <textarea name="description" rows="4" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Describe what students need to build..."></textarea>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Deadline *</label>
+                <input type="datetime-local" name="deadline" required class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-300 mb-2">Custom Rubric (optional)</label>
+                <textarea name="custom_rubric" rows="3" class="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="Override the default week rubric with custom criteria..."></textarea>
+            </div>
+            <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-xl">Create Assignment</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
